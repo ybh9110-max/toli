@@ -1260,7 +1260,7 @@ function buildIndex() {
       href: '#/cases/' + c.id, key: [c.title, c.location, c.region, c.series, c.date, uniq.join(' ')].join(' ') });
   });
   DB.certs.filter(function (c) { return c.show; }).forEach(function (c) {
-    ix.push({ t: '認證', title: c.title, sub: c.category + '　適用 ' + c.series + '　有效至 ' + c.validUntil,
+    ix.push({ t: '認證', title: c.title, sub: c.category + '　適用 ' + c.series + '　有效至 ' + fmtCertDate(c.validUntil),
       href: '#/certs', key: [c.title, c.category, c.desc, c.series].join(' ') });
   });
   DB.faqs.filter(function (f) { return f.show; }).forEach(function (f) {
@@ -1460,13 +1460,28 @@ function pageCaseDetail(id) {
   '</div></section>';
 }
 
+// 解析各種日期格式：20260331 / 2027年4月21日 / 2027/4/21 / Google Sheet 日期
+function parseCertDate(v) {
+  if (!v) return null;
+  var s = String(v).trim(), m;
+  if ((m = s.match(/^(\d{4})(\d{2})(\d{2})$/)) ||
+      (m = s.match(/^(\d{4})\s*[-\/.年]\s*(\d{1,2})\s*[-\/.月]\s*(\d{1,2})\s*日?$/)))
+    return new Date(+m[1], +m[2] - 1, +m[3]);
+  var x = new Date(s);
+  return isNaN(x) ? null : x;
+}
+function fmtCertDate(v) {
+  var d = parseCertDate(v);
+  if (!d) return String(v || '');
+  return d.getFullYear() + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + ('0' + d.getDate()).slice(-2);
+}
+
 function pageCerts() {
   var list = DB.certs.filter(function (c) { return c.show; });
-  var today = new Date();
+  var today = new Date(); today.setHours(0, 0, 0, 0);
   var items = list.map(function (c) {
-    var expired = false, d = String(c.validUntil || '');
-    var m = d.match(/(\d{4})\D*(\d{1,2})\D*(\d{1,2})/);
-    if (m) expired = new Date(+m[1], +m[2] - 1, +m[3]) < today;
+    var exp = parseCertDate(c.validUntil);
+    var expired = !!exp && exp < today;
     var acts = '';
     if (c.file) acts += '<a class="btn pri" href="' + A(c.file) + '" target="_blank" rel="noopener">' + ICON.pdf + '認證文件</a>';
     return '<div class="cert">' +
@@ -1474,7 +1489,7 @@ function pageCerts() {
       '<div style="flex:1">' +
       '<h3>' + esc(c.title) + '<span class="cat">' + esc(c.category) + '</span></h3>' +
       (c.desc ? '<p class="dsc">' + esc(c.desc) + '</p>' : '') +
-      '<div class="exp' + (expired ? ' bad' : '') + '">有效期限：' + esc(c.validUntil) +
+      '<div class="exp' + (expired ? ' bad' : '') + '">有效期限：' + esc(fmtCertDate(c.validUntil)) +
         (expired ? '（已過期，請洽採購部確認最新版本）' : '') + '</div>' +
       '<div class="exp" style="color:var(--sub)">適用系列：' + esc(c.series) + '</div>' +
       (acts ? '<div class="acts" style="margin-top:14px">' + acts + '</div>' : '') +
