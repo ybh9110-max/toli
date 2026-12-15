@@ -229,13 +229,15 @@ footer .logos img{height:24px;width:auto}
   .fg{grid-template-columns:1fr;gap:32px}
 }
 @media(max-width:720px){
-  nav{position:fixed;top:74px;left:0;right:0;background:#fff;flex-direction:column;
+  nav{position:fixed;top:var(--hdh,74px);left:0;right:0;background:#fff;flex-direction:column;
     border-bottom:1px solid var(--line);padding:8px 0;display:none;box-shadow:0 8px 20px rgba(0,0,0,.06)}
   nav.open{display:flex}
   nav a{padding:13px 24px;border-bottom:0;border-left:2px solid transparent}
   nav a.on{border-left-color:var(--red);border-bottom-color:transparent}
   .burger{display:block}
-  .brand b{display:none}
+  .hd{height:auto;min-height:74px;padding:10px 24px}
+  .brand{flex:1 1 auto;min-width:0;flex-wrap:wrap;row-gap:4px}
+  .brand b{display:block;flex-basis:100%;font-size:13px;color:var(--sub)}
   .hero{padding:56px 0 46px}
   .hero h1{font-size:30px}
   section{padding:56px 0}
@@ -1566,7 +1568,7 @@ function render() {
   if (q) { q.addEventListener('input', function () { runSearch(this.value); }); }
 }
 
-$('burger').onclick = function () { $('nav').classList.toggle('open'); };
+$('burger').onclick = function () { document.documentElement.style.setProperty('--hdh', document.querySelector('header').offsetHeight + 'px'); $('nav').classList.toggle('open'); };
 window.addEventListener('hashchange', render);
 
 /* ==========================================================
