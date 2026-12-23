@@ -130,6 +130,9 @@ section.tight{padding:56px 0}
   letter-spacing:.03em;line-height:1.2;text-transform:uppercase}
 .prod .mood .zh{display:block;font-size:14px;font-weight:700;letter-spacing:.06em;margin:4px 0 0 -7px}
 .prod .mood .code{position:absolute;left:30px;bottom:0}
+/* GA400 子系列情境照 */
+.prod .mood.photo{aspect-ratio:3/2;background:var(--bg2)}
+.prod .pcap{font-size:12px;color:var(--sub);margin-top:-6px}
 .prod .top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .prod .code{font-size:11px;font-weight:600;letter-spacing:.12em;color:#fff;
   background:var(--red);padding:3px 9px}
@@ -1394,7 +1397,9 @@ function caseCard(c) {
     '<div class="ph"><span class="ct">' + esc(c.region) + '</span>' +
     (cover ? '<img loading="lazy" src="' + A(cover.f) + '" alt="' + esc(c.title) + '">' : '') + '</div>' +
     '<div class="bd"><h3>' + esc(c.title) + '</h3><div class="meta">' +
-    [c.series, c.location, c.date].filter(Boolean).map(esc).join('　·　') + '</div>' +
+    [c.series, c.location, c.date].filter(Boolean).map(function (t) {
+      return t === c.date ? '<span style="white-space:nowrap">' + esc(t) + '</span>' : esc(t);
+    }).join('　·　') + '</div>' +
     '<div class="meta" style="margin-top:8px;font-size:12px;color:var(--faint)">' +
     c.photos.length + ' 張照片</div></div></a>';
 }
@@ -1410,6 +1415,14 @@ function moodOf(p) {
   return MOODS.filter(function (m) { return n.indexOf(m.key) >= 0; })[0];
 }
 
+// GA400 子系列情境照：名稱需與產品名稱完全相同（圖片取自 GA-400 電子型錄 20261101）
+var PHOTOS = {
+  'GA400': { img: 'theme-ga400.jpg', codes: 'GA4001、GA4014、GA4042、GA4046' },
+  'GA400S': { img: 'theme-ga400s.jpg', codes: 'GA4485S、GA4486S，搭配 GA4004、GA4043、GA4044' },
+  'GA400RS': { img: 'theme-ga400rs.jpg', codes: 'GA4601R，搭配 GA4028' },
+  'GA400A': { img: 'theme-ga400a.jpg', codes: 'GA4963A' }
+};
+
 function prodBlock(p, lv) {
   var acts = '';
   if (p.pdf) acts += '<a class="btn pri" href="' + A(p.pdf) + '" target="_blank" rel="noopener">' +
@@ -1422,6 +1435,7 @@ function prodBlock(p, lv) {
     '</label><audio controls preload="none" src="' + A(p.audio) + '"></audio></div>';
 
   var mood = moodOf(p), head;
+  var ph = PHOTOS[String(p.subseries || '').replace(/[\s-]/g, '').toUpperCase()];
   if (mood) {
     // 色塊標籤已標示系列，標題就不重複「GA3600」
     var nm = String(p.subseries), pre = String(p.series);
@@ -1429,6 +1443,11 @@ function prodBlock(p, lv) {
     head = '<div class="mood"><img src="' + A(mood.img) + '" alt="">' +
       '<div class="cap"><h3>' + esc(nm) + '</h3><span class="zh">【' + mood.zh + '】</span></div>' +
       '<span class="code">' + esc(p.series) + '</span></div>';
+  } else if (ph && lv === 3) {
+    head = '<div class="mood photo"><img src="' + A(ph.img) + '" alt="' + esc(p.subseries) + ' 情境照">' +
+      '<span class="code">' + esc(p.series) + '</span></div>' +
+      '<div class="top"><h3>' + esc(p.subseries) + '</h3></div>' +
+      '<div class="pcap">圖中色號：' + ph.codes + '</div>';
   } else {
     head = '<div class="top">' +
       (lv === 1 ? '' : '<span class="code">' + esc(p.series) + '</span>') +
@@ -1465,7 +1484,7 @@ function pageProducts(qs) {
       (lv === 3 ? '<span class="cnt">' + items.length + ' 項</span>' : '') + '</div>';
     var cards = items.map(function (p) { return prodBlock(p, lv); }).join('');
     body += '<div class="lv">' + head +
-      (lv === 3 ? '<div class="grid g3 sp">' + cards + '</div>' : cards) + '</div>';
+      (lv === 3 ? '<div class="grid ' + (items.length === 4 ? 'g2' : 'g3') + ' sp">' + cards + '</div>' : cards) + '</div>';
   });
 
   return '<section class="tight"><div class="wrap">' +
@@ -1549,6 +1568,17 @@ function parseCertDate(v) {
     return new Date(+m[1], +m[2] - 1, +m[3]);
   var x = new Date(s);
   return isNaN(x) ? null : x;
+}
+// 案例日期一律顯示「年+月」：202508 / 2025年11月 / 2025/11/1 / Google Sheet 日期 → 2025年11月
+function fmtYM(v) {
+  if (!v) return '';
+  var s = String(v).trim();
+  var m = s.match(/^(\d{4})(\d{2})(?:\d{2})?$/) || s.match(/^(\d{4})\s*[-\/.年]\s*(\d{1,2})(?!.*T)/);
+  if (m && +m[2] >= 1 && +m[2] <= 12) return m[1] + '年' + (+m[2]) + '月';
+  var x = new Date(s);
+  if (isNaN(x)) return s;
+  x = new Date(x.getTime() + 8 * 3600000);   // 固定用台北時間，避免跨月誤差
+  return x.getUTCFullYear() + '年' + (x.getUTCMonth() + 1) + '月';
 }
 function fmtCertDate(v) {
   var d = parseCertDate(v);
@@ -1661,6 +1691,7 @@ window.addEventListener('hashchange', render);
    ========================================================== */
 function boot(data) {
   DB = data;
+  (DB.cases || []).forEach(function (c) { c.date = fmtYM(c.date); });
   $('f-sub').textContent = DB.site.subtitle;
   $('f-contact').textContent = DB.site.contact;
   $('f-copy').textContent = '© ' + DB.site.copyright;
