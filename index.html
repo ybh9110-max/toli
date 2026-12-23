@@ -113,6 +113,16 @@ section.tight{padding:56px 0}
 .card .meta{font-size:13px;color:var(--sub);margin-top:6px}
 .card .dsc{font-size:13.5px;color:var(--sub);margin-top:10px;line-height:1.7}
 
+/* 首頁兩大系列主圖卡片 */
+.card.series{display:flex;flex-direction:column}
+.card.series .ph{aspect-ratio:3/2}
+.card.series .code{position:absolute;left:30px;bottom:0;font-size:12px;font-weight:600;letter-spacing:.12em;
+  color:#fff;background:var(--red);padding:5px 12px}
+.card.series .bd{padding:26px 30px 30px;flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.card.series h3{font-size:21px;letter-spacing:.03em}
+.card.series .dsc{font-size:14px;margin-bottom:20px}
+.card.series .btn{margin-top:auto}
+
 /* ---------- 產品 ---------- */
 .tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:44px}
 .tabs button{padding:14px 30px;font-size:15px;font-weight:500;color:var(--sub);
@@ -1337,13 +1347,14 @@ function pageHome() {
   feats = feats.slice(0, 3);
 
   var seriesCards = [
-    { code: 'GA3600', zh: '高品質商用地毯', d: '專為高端商業空間設計的高耐用性地毯，含 The Lake、The Ground、The Bark 三大設計主題與 Sustive Back 環保背襯。' },
-    { code: 'GA400', zh: '多樣化產品選擇', d: 'GA400、GA400A、GA400S、GA400RS 四大子系列，PP 聚丙烯材質，提供更多元的規格組合與應用場景。' }
+    { code: 'GA3600', img: 'series-ga3600.jpg', zh: '高品質商用地毯', d: '專為高端商業空間設計的高耐用性地毯，含 The Lake、The Ground、The Bark 三大設計主題與 Sustive Back 環保背襯。' },
+    { code: 'GA400', img: 'series-ga400.jpg', zh: '多樣化產品選擇', d: 'GA400、GA400A、GA400S、GA400RS 四大子系列，PP 聚丙烯材質，提供更多元的規格組合與應用場景。' }
   ].map(function (x) {
-    return '<a class="card" href="#/products?s=' + x.code + '"><div class="bd">' +
-      '<div class="prod"><div class="top"><span class="code">' + x.code + '</span></div>' +
-      '<h3>' + x.zh + '</h3><p class="dsc">' + x.d + '</p>' +
-      '<div class="acts"><span class="btn pri">查看詳情</span></div></div></div></a>';
+    return '<a class="card series" href="#/products?s=' + x.code + '">' +
+      '<div class="ph"><img src="' + A(x.img) + '" alt="' + x.code + ' 系列情境照">' +
+      '<span class="code">' + x.code + '</span></div>' +
+      '<div class="bd"><h3>' + x.zh + '</h3><p class="dsc">' + x.d + '</p>' +
+      '<span class="btn pri">查看詳情</span></div></a>';
   }).join('');
 
   var caseCards = feats.map(caseCard).join('');
