@@ -114,14 +114,16 @@ section.tight{padding:56px 0}
 .card .dsc{font-size:13.5px;color:var(--sub);margin-top:10px;line-height:1.7}
 
 /* 首頁兩大系列主圖卡片 */
-.card.series{display:flex;flex-direction:column}
+.card.series{display:flex;flex-direction:column;position:relative}
 .card.series .ph{aspect-ratio:3/2}
-.card.series .code{position:absolute;left:30px;bottom:0;font-size:12px;font-weight:600;letter-spacing:.12em;
-  color:#fff;background:var(--red);padding:5px 12px}
 .card.series .bd{padding:26px 30px 30px;flex:1;display:flex;flex-direction:column;align-items:flex-start}
-.card.series h3{font-size:21px;letter-spacing:.03em}
+.card.series h3{font-size:40px;font-weight:700;letter-spacing:.02em;line-height:1.1}
+.card.series .sub{font-size:17px;font-weight:500;letter-spacing:.06em;color:var(--mo-tx);margin-top:8px}
 .card.series .dsc{font-size:14px;margin-bottom:20px}
-.card.series .btn{margin-top:auto}
+.card.series .acts{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+.card.series .go::after{content:"";position:absolute;inset:0}  /* 整張卡片都可點進系列頁 */
+.card.series .vid{position:relative;z-index:1;background:#fff}
+.card.series .vid:hover{background:var(--bg2)}
 
 /* ---------- 產品 ---------- */
 .tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:44px}
@@ -139,7 +141,6 @@ section.tight{padding:56px 0}
 .prod .mood h3{font-family:"Times New Roman",Times,"Noto Serif",serif;font-size:30px;font-weight:400;
   letter-spacing:.03em;line-height:1.2;text-transform:uppercase}
 .prod .mood .zh{display:block;font-size:14px;font-weight:700;letter-spacing:.06em;margin:4px 0 0 -7px}
-.prod .mood .code{position:absolute;left:30px;bottom:0}
 /* GA400 子系列情境照 */
 .prod .mood.photo{aspect-ratio:3/2;background:var(--bg2)}
 .prod .pcap{font-size:12px;color:var(--sub);margin-top:-6px}
@@ -1340,6 +1341,12 @@ function runSearch(q) {
 /* ==========================================================
    頁面
    ========================================================== */
+// 系列影片：取該系列第一支影片，放在首頁系列卡片；產品頁就不重複顯示同一支
+function seriesVideo(series) {
+  var p = DB.products.filter(function (x) { return x.show && x.series === series && x.youtube; })[0];
+  return p ? p.youtube : '';
+}
+
 function pageHome() {
   var s = DB.site;
   var feats = DB.cases.filter(function (c) { return c.show && c.home; });
@@ -1350,11 +1357,13 @@ function pageHome() {
     { code: 'GA3600', img: 'series-ga3600.jpg', zh: '高品質商用地毯', d: '專為高端商業空間設計的高耐用性地毯，含 The Lake、The Ground、The Bark 三大設計主題與 Sustive Back 環保背襯。' },
     { code: 'GA400', img: 'series-ga400.jpg', zh: '多樣化產品選擇', d: 'GA400、GA400A、GA400S、GA400RS 四大子系列，PP 聚丙烯材質，提供更多元的規格組合與應用場景。' }
   ].map(function (x) {
-    return '<a class="card series" href="#/products?s=' + x.code + '">' +
-      '<div class="ph"><img src="' + A(x.img) + '" alt="' + x.code + ' 系列情境照">' +
-      '<span class="code">' + x.code + '</span></div>' +
-      '<div class="bd"><h3>' + x.zh + '</h3><p class="dsc">' + x.d + '</p>' +
-      '<span class="btn pri">查看詳情</span></div></a>';
+    var v = seriesVideo(x.code);
+    return '<div class="card series">' +
+      '<div class="ph"><img src="' + A(x.img) + '" alt="' + x.code + ' 系列情境照"></div>' +
+      '<div class="bd"><h3>' + x.code + '</h3><div class="sub">' + x.zh + '</div><p class="dsc">' + x.d + '</p>' +
+      '<div class="acts"><a class="btn pri go" href="#/products?s=' + x.code + '" aria-label="查看 ' + x.code + ' 詳情">查看詳情</a>' +
+      (v ? '<a class="btn vid" href="' + esc(v) + '" target="_blank" rel="noopener">' + ICON.yt + '系列影片</a>' : '') +
+      '</div></div></div>';
   }).join('');
 
   var caseCards = feats.map(caseCard).join('');
@@ -1438,7 +1447,7 @@ function prodBlock(p, lv) {
   var acts = '';
   if (p.pdf) acts += '<a class="btn pri" href="' + A(p.pdf) + '" target="_blank" rel="noopener">' +
     ICON.pdf + (lv === 2 ? '電子型錄' : '產品規格 PDF') + '</a>';
-  if (p.youtube) acts += '<a class="btn" href="' + esc(p.youtube) + '" target="_blank" rel="noopener">' +
+  if (p.youtube && p.youtube !== seriesVideo(p.series)) acts += '<a class="btn" href="' + esc(p.youtube) + '" target="_blank" rel="noopener">' +
     ICON.yt + '系列影片</a>';
   var aud = '';
   if (p.audio) aud = '<div class="aud"><label>' +
@@ -1448,15 +1457,13 @@ function prodBlock(p, lv) {
   var mood = moodOf(p), head;
   var ph = PHOTOS[String(p.subseries || '').replace(/[\s-]/g, '').toUpperCase()];
   if (mood) {
-    // 色塊標籤已標示系列，標題就不重複「GA3600」
+    // 分頁已標示系列，標題就不重複「GA3600」
     var nm = String(p.subseries), pre = String(p.series);
     if (nm.indexOf(pre) === 0) nm = nm.slice(pre.length).trim();
     head = '<div class="mood"><img src="' + A(mood.img) + '" alt="">' +
-      '<div class="cap"><h3>' + esc(nm) + '</h3><span class="zh">【' + mood.zh + '】</span></div>' +
-      '<span class="code">' + esc(p.series) + '</span></div>';
+      '<div class="cap"><h3>' + esc(nm) + '</h3><span class="zh">【' + mood.zh + '】</span></div></div>';
   } else if (ph && lv === 3) {
-    head = '<div class="mood photo"><img src="' + A(ph.img) + '" alt="' + esc(p.subseries) + ' 情境照">' +
-      '<span class="code">' + esc(p.series) + '</span></div>' +
+    head = '<div class="mood photo"><img src="' + A(ph.img) + '" alt="' + esc(p.subseries) + ' 情境照"></div>' +
       '<div class="top"><h3>' + esc(p.subseries) + '</h3></div>' +
       '<div class="pcap">圖中色號：' + ph.codes + '</div>';
   } else {
