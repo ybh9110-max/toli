@@ -14,6 +14,8 @@
   --ink:#1A1A1A; --sub:#767676; --faint:#9A9A9A;
   --line:#E5E5E3; --bg:#FFFFFF; --bg2:#F7F7F5;
   --max:1180px;
+  /* 首頁色塊（莫蘭迪色）：底色／深一階／線條色 */
+  --mo-bg:#DDE0D8; --mo-1:#C3C9BD; --mo-2:#D3CBBF; --mo-3:#B9C0C0; --mo-tx:#565B53;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -55,10 +57,23 @@ section.alt{background:var(--bg2)}
 section.tight{padding:56px 0}
 
 /* ---------- Hero ---------- */
-.hero{padding:96px 0 72px;border-bottom:1px solid var(--line)}
+.hero{padding:40px 0 64px;border-bottom:1px solid var(--line)}
 .hero .en-tag{font-size:11px;letter-spacing:.28em;color:var(--red);font-weight:600;margin-bottom:18px}
 .hero h1{font-size:44px;font-weight:700;letter-spacing:.04em;line-height:1.25}
 .hero p{color:var(--sub);margin-top:16px;font-size:16px;max-width:620px}
+/* 莫蘭迪色塊：左邊文字，右邊是方塊地毯拼貼的抽象圖樣 */
+.hero-band{position:relative;overflow:hidden;background:var(--mo-bg);border-radius:2px;
+  padding:64px 420px 64px 52px;min-height:288px;display:flex;flex-direction:column;justify-content:center}
+.hero-band .en-tag{color:var(--red-dk)}
+.hero-band p{color:var(--mo-tx)}
+.hero-band .tiles{position:absolute;top:0;right:0;bottom:0;width:384px;display:grid;
+  grid-template-columns:repeat(4,1fr);grid-auto-rows:96px;align-content:center}
+.tiles i{display:block}
+.tiles .a{background-color:var(--mo-1)}
+.tiles .b{background-color:var(--mo-2)}
+.tiles .c{background-color:var(--mo-3)}
+.tiles .v{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.26) 0 1px,transparent 1px 6px)}
+.tiles .h{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.26) 0 1px,transparent 1px 6px)}
 .hero .stock{display:inline-block;margin-top:22px;font-size:13px;color:var(--red);
   border:1px solid rgba(200,22,29,.3);border-radius:2px;padding:5px 12px;font-weight:500}
 
@@ -67,7 +82,7 @@ section.tight{padding:56px 0}
 .searchbox input{width:100%;padding:16px 18px 16px 46px;font-size:15px;font-family:inherit;
   border:1px solid var(--line);border-radius:2px;background:#fff;transition:.18s}
 .searchbox input:focus{outline:none;border-color:var(--ink)}
-.searchbox svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);
+.searchbox svg{position:absolute;left:16px;top:18px;
   width:18px;height:18px;stroke:var(--faint)}
 .searchbox .hint{font-size:12.5px;color:var(--faint);margin-top:10px}
 .sr{margin-top:22px;border-top:1px solid var(--line)}
@@ -146,8 +161,10 @@ audio{width:100%;max-width:420px;height:38px}
 .fl{font-size:12px;color:var(--faint);letter-spacing:.1em;margin-right:4px}
 
 /* ---------- 案例明細 ---------- */
-.back{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--sub);margin-bottom:26px}
-.back:hover{color:var(--red)}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:var(--mo-tx);
+  min-height:40px;padding:0 18px 0 14px;margin-bottom:28px;background:var(--mo-bg);border-radius:2px;transition:.18s}
+.back:hover{background:var(--mo-1);color:var(--ink)}
+.back svg{width:15px;height:15px;stroke-width:2}
 .detail-hd{padding-bottom:26px;border-bottom:1px solid var(--line);margin-bottom:34px}
 .detail-hd h1{font-size:31px;font-weight:700;letter-spacing:.03em}
 .detail-hd .m{display:flex;gap:22px;flex-wrap:wrap;color:var(--sub);font-size:14px;margin-top:12px}
@@ -228,7 +245,16 @@ footer .logos img{height:24px;width:auto}
   .gal{grid-template-columns:repeat(2,1fr)}
   .fg{grid-template-columns:1fr;gap:32px}
 }
+@media(max-width:900px){
+  .hero-band{padding-right:236px;padding-left:36px}
+  .hero-band .tiles{width:192px;grid-template-columns:repeat(2,1fr)}
+  .hero-band .tiles i:nth-child(4n+1),.hero-band .tiles i:nth-child(4n+2){display:none}
+}
 @media(max-width:720px){
+  .hero-band{padding:36px 24px 92px;min-height:0}
+  .hero-band .tiles{top:auto;left:0;width:auto;height:56px;grid-template-columns:repeat(6,1fr);
+    grid-auto-rows:56px;align-content:start;overflow:hidden}
+  .hero-band .tiles i:nth-child(n){display:block}
   nav{position:fixed;top:var(--hdh,74px);left:0;right:0;background:#fff;flex-direction:column;
     border-bottom:1px solid var(--line);padding:8px 0;display:none;box-shadow:0 8px 20px rgba(0,0,0,.06)}
   nav.open{display:flex}
@@ -238,7 +264,7 @@ footer .logos img{height:24px;width:auto}
   .hd{height:auto;min-height:74px;padding:10px 24px}
   .brand{flex:1 1 auto;min-width:0;flex-wrap:wrap;row-gap:4px}
   .brand b{display:block;flex-basis:100%;font-size:13px;color:var(--sub)}
-  .hero{padding:56px 0 46px}
+  .hero{padding:24px 0 46px}
   .hero h1{font-size:30px}
   section{padding:56px 0}
   .g2,.g3,.g4{grid-template-columns:1fr}
@@ -1208,12 +1234,18 @@ var ICON = {
   pdf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>',
   play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>',
   yt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="3"/><polygon points="10 9 15 12 10 15 10 9"/></svg>',
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
   search: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>'
 };
 
 function heading(zh, en, note) {
   return '<div class="sec-h"><span class="zh">' + zh + '</span><span class="en">' + en + '</span>' +
     (note ? '<span class="note">' + note + '</span>' : '') + '</div>';
+}
+// [返回上一層] 按鈕：href = 上一層網址，to = 上一層名稱（給滑鼠提示與螢幕閱讀器）
+function backBtn(href, to) {
+  return '<a class="back" href="' + esc(href) + '" title="回到' + to + '" aria-label="返回上一層：' + to + '">' +
+    ICON.back + '返回上一層</a>';
 }
 function headingC(zh, en, note) {
   return heading(zh, en, note).replace('sec-h', 'sec-h ctr');
@@ -1315,9 +1347,15 @@ function pageHome() {
 
   return '' +
   '<div class="hero"><div class="wrap">' +
-    '<div class="en-tag">MADE IN JAPAN</div>' +
-    '<h1>' + esc(s.heroTitle) + '</h1>' +
-    '<p>' + esc(s.heroDesc) + '</p>' +
+    '<div class="hero-band">' +
+      '<div class="en-tag">MADE IN JAPAN</div>' +
+      '<h1>' + esc(s.heroTitle) + '</h1>' +
+      '<p>' + esc(s.heroDesc) + '</p>' +
+      '<div class="tiles" aria-hidden="true">' +
+        ['', 'a v', 'b h', 'a h', 'a h', 'c v', 'a v', 'b v', '', 'b h', 'c h', 'a v'].map(function (k) {
+          return '<i class="' + k + '"></i>';
+        }).join('') + '</div>' +
+    '</div>' +
     '<div class="stock">' + esc(s.stockNote) + '</div>' +
     '<div class="searchbox">' + ICON.search +
       '<input id="q" type="search" placeholder="搜尋產品、色號、案例、常見問題…" autocomplete="off">' +
@@ -1393,6 +1431,7 @@ function pageProducts(qs) {
   });
 
   return '<section class="tight"><div class="wrap">' +
+    backBtn('#/', '首頁') +
     heading('產品系列', 'Item Lineup', '本公司引進之 TOLI 規格商品：' + DB.site.stockNote) +
     '<div class="tabs">' + tabs + '</div>' +
     (body || '<div class="empty">此系列尚無資料</div>') +
@@ -1430,6 +1469,7 @@ function pageCases(qs) {
     codes.map(function (x) { return chip(x, 'c', x, code); }).join('');
 
   return '<section class="tight"><div class="wrap">' +
+    (region || code ? backBtn('#/cases', '全部案例') : backBtn('#/', '首頁')) +
     heading('案例照片', 'Case Study', '共 ' + all.length + ' 個案例、' +
       all.reduce(function (a, c) { return a + c.photos.length; }, 0) + ' 張實際完工照片') +
     '<div class="filters">' + f1 + '</div>' +
@@ -1441,7 +1481,7 @@ function pageCases(qs) {
 
 function pageCaseDetail(id) {
   var c = DB.cases.filter(function (x) { return String(x.id) === String(id); })[0];
-  if (!c) return '<section><div class="wrap"><div class="empty">找不到此案例</div></div></section>';
+  if (!c) return '<section class="tight"><div class="wrap">' + backBtn('#/cases', '案例列表') + '<div class="empty">找不到此案例</div></div></section>';
   window.__gal = c.photos;
   var g = c.photos.map(function (p, i) {
     return '<figure onclick="LB.open(window.__gal,' + i + ')">' +
@@ -1454,7 +1494,7 @@ function pageCaseDetail(id) {
     .map(function (x) { return '<span>' + x[0] + '　<b>' + esc(x[1]) + '</b></span>'; }).join('');
 
   return '<section class="tight"><div class="wrap">' +
-    '<a class="back" href="#/cases">&#8249; 返回案例列表</a>' +
+    backBtn(lastCases, '案例列表') +
     '<div class="detail-hd"><h1>' + esc(c.title) + '</h1>' +
     '<div class="m">' + meta + '<span>照片　<b>' + c.photos.length + ' 張</b></span></div>' +
     (c.desc ? '<p style="margin-top:14px;color:var(--sub)">' + esc(c.desc) + '</p>' : '') + '</div>' +
@@ -1501,6 +1541,7 @@ function pageCerts() {
   }).join('');
 
   return '<section class="tight"><div class="wrap">' +
+    backBtn('#/', '首頁') +
     heading('認證資料', 'Certifications', 'TOLI 地毯通過多項國際認證，綠建築標案可直接下載使用') +
     (items ? '<div class="grid g2 sp">' + items + '</div>' : '<div class="empty">尚無認證資料</div>') +
   '</div></section>';
@@ -1522,6 +1563,7 @@ function pageFaqs() {
   }).join('');
 
   return '<section class="tight"><div class="wrap" style="max-width:820px">' +
+    backBtn('#/', '首頁') +
     heading('常見Q&amp;A', 'FAQ', '業務同仁最常被客戶問到的問題，先在這裡找答案') +
     (html || '<div class="empty">尚無資料</div>') +
     '<div style="margin-top:44px;padding:22px;background:var(--bg2);font-size:14px;color:var(--sub)">' +
@@ -1545,8 +1587,13 @@ function parseHash() {
   return { path: path, qs: qs };
 }
 
+// 記住案例列表當時的篩選條件，從案例明細返回時才不會被清掉
+var lastCases = '#/cases';
+
 function render() {
   var r = parseHash(), p = r.path, html;
+  if (p === '/cases') lastCases = location.hash;
+  else if (p.indexOf('/cases/') !== 0) lastCases = '#/cases';
   if (p === '/' || p === '') html = pageHome();
   else if (p === '/products') html = pageProducts(r.qs);
   else if (p === '/cases') html = pageCases(r.qs);
