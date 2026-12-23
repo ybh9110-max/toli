@@ -16,6 +16,10 @@
   --max:1180px;
   /* 首頁色塊（莫蘭迪色）：底色／深一階／線條色 */
   --mo-bg:#DDE0D8; --mo-1:#C3C9BD; --mo-2:#D3CBBF; --mo-3:#B9C0C0; --mo-tx:#565B53;
+  /* 卡片區底色（淡灰綠）與卡片柔和陰影 */
+  --soft:#F0F1ED; --soft2:#E7E9E3;
+  --lift:0 1px 2px rgba(58,64,54,.07),0 6px 22px rgba(58,64,54,.09);
+  --lift2:0 2px 4px rgba(58,64,54,.09),0 14px 34px rgba(58,64,54,.15);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -55,6 +59,8 @@ nav a.on{color:var(--ink);border-bottom-color:var(--red)}
 section{padding:88px 0}
 section.alt{background:var(--bg2)}
 section.tight{padding:56px 0}
+section.soft{background:var(--soft)}
+section.soft2{background:var(--soft2)}
 
 /* ---------- Hero ---------- */
 .hero{padding:40px 0 64px;border-bottom:1px solid var(--line)}
@@ -101,8 +107,8 @@ section.tight{padding:56px 0}
 .g4{grid-template-columns:repeat(4,1fr)}
 .grid.sp{gap:28px}
 
-.card{background:#fff;border:1px solid var(--line);transition:.2s;overflow:hidden}
-.card:hover{border-color:var(--ink)}
+.card{background:#fff;border-radius:4px;box-shadow:var(--lift);transition:.25s;overflow:hidden}
+.card:hover{box-shadow:var(--lift2)}
 .card .ph{aspect-ratio:4/3;background:var(--bg2);overflow:hidden;position:relative}
 .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .card:hover .ph img{transform:scale(1.045)}
@@ -131,7 +137,7 @@ section.tight{padding:56px 0}
   border-bottom:2px solid transparent;margin-bottom:-1px;transition:.18s}
 .tabs button.on{color:var(--ink);font-weight:700;border-bottom-color:var(--red)}
 
-.prod{border:1px solid var(--line);padding:30px;background:#fff;display:flex;
+.prod{border-radius:4px;box-shadow:var(--lift);overflow:hidden;padding:30px;background:#fff;display:flex;
   flex-direction:column;gap:14px}
 /* 設計主題意象圖（The Bark／The Lake／The Ground） */
 .prod .mood{position:relative;margin:-30px -30px 8px;aspect-ratio:963/467;overflow:hidden;background:#2B3330}
@@ -145,13 +151,11 @@ section.tight{padding:56px 0}
 .prod .mood.photo{aspect-ratio:3/2;background:var(--bg2)}
 .prod .pcap{font-size:12px;color:var(--sub);margin-top:-6px}
 .prod .top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.prod .code{font-size:11px;font-weight:600;letter-spacing:.12em;color:#fff;
-  background:var(--red);padding:3px 9px}
 .prod h3{font-size:21px;font-weight:700;letter-spacing:.03em}
 .prod .dsc{color:var(--sub);font-size:14px}
 .prod .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
 .btn{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;
-  padding:9px 16px;border:1px solid var(--line);transition:.18s;border-radius:2px}
+  padding:9px 16px;border:1px solid var(--line);background:#fff;transition:.18s;border-radius:2px}
 .btn:hover{border-color:var(--ink);background:var(--bg2)}
 .btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
 .btn.pri:hover{background:var(--red);border-color:var(--red)}
@@ -164,8 +168,8 @@ audio{width:100%;max-width:420px;height:38px}
 .lv{margin-bottom:52px}
 .lv-h{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;
   padding-bottom:10px;border-bottom:1px solid var(--line)}
-.lv-h .n{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#fff;
-  background:var(--red);padding:3px 8px;flex-shrink:0}
+.lv-h .n{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#3B4038;
+  background:var(--mo-1);border-radius:2px;padding:3px 8px;flex-shrink:0}
 .lv-h .zh{font-size:14px;font-weight:700;letter-spacing:.1em}
 .lv-h .en{font-size:10.5px;font-weight:600;letter-spacing:.2em;color:var(--faint);text-transform:uppercase}
 .lv-h .cnt{margin-left:auto;font-size:12px;color:var(--faint)}
@@ -177,7 +181,7 @@ audio{width:100%;max-width:420px;height:38px}
 
 /* ---------- 篩選 ---------- */
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px;align-items:center}
-.chip{font-size:13px;padding:7px 15px;border:1px solid var(--line);border-radius:2px;
+.chip{font-size:13px;padding:7px 15px;border:1px solid var(--line);background:#fff;border-radius:2px;
   transition:.18s;color:var(--sub)}
 .chip:hover{border-color:var(--ink);color:var(--ink)}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -213,7 +217,7 @@ audio{width:100%;max-width:420px;height:38px}
   color:#fff;font-size:13px;letter-spacing:.1em;opacity:.75}
 
 /* ---------- 認證 ---------- */
-.cert{border:1px solid var(--line);padding:26px;display:flex;gap:22px;background:#fff}
+.cert{border-radius:4px;box-shadow:var(--lift);padding:26px;display:flex;gap:22px;background:#fff}
 .cert .lg{width:76px;height:76px;flex-shrink:0;background:var(--bg2);
   display:flex;align-items:center;justify-content:center;padding:9px}
 .cert .lg img{max-width:100%;max-height:100%;object-fit:contain}
@@ -239,13 +243,13 @@ audio{width:100%;max-width:420px;height:38px}
 .qa .a p{padding:0 2px 22px;color:var(--sub);font-size:14.5px;line-height:1.85}
 
 /* ---------- 首頁功能 ---------- */
-.feat{text-align:left;padding:30px;border:1px solid var(--line);background:#fff}
+.feat{text-align:left;padding:30px;border-radius:4px;box-shadow:var(--lift);background:#fff}
 .feat .n{font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--red)}
 .feat h3{font-size:17px;font-weight:700;margin-top:12px;letter-spacing:.02em}
 .feat p{font-size:13.5px;color:var(--sub);margin-top:9px;line-height:1.75}
 
 /* ---------- Footer ---------- */
-footer{border-top:1px solid var(--line);padding:56px 0 34px;background:var(--bg2);margin-top:20px}
+footer{border-top:1px solid var(--line);padding:56px 0 34px;background:var(--bg2)}
 .fg{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:44px}
 footer h4{font-size:11px;font-weight:600;letter-spacing:.18em;color:var(--faint);
   margin-bottom:16px;text-transform:uppercase}
@@ -291,6 +295,7 @@ footer .logos img{height:24px;width:auto}
   .hero h1{font-size:30px}
   section{padding:56px 0}
   .g2,.g3,.g4{grid-template-columns:1fr}
+  .grid.sp{gap:36px}
   .gal{grid-template-columns:repeat(2,1fr)}
   .sec-h .zh{font-size:22px}
   .cert{flex-direction:column;gap:16px}
@@ -1396,17 +1401,17 @@ function pageHome() {
     '</div>' +
   '</div></div>' +
 
-  '<section><div class="wrap">' + heading('產品系列', 'Item Lineup', '兩大主力規格商品，滿足不同商業空間需求') +
+  '<section class="soft"><div class="wrap">' + heading('產品系列', 'Item Lineup', '兩大主力規格商品，滿足不同商業空間需求') +
     '<div class="grid g2 sp">' + seriesCards + '</div>' +
   '</div></section>' +
 
-  '<section class="alt"><div class="wrap">' + heading('精選案例', 'Case Study', '探索 TOLI 地毯在各類商業空間的實際應用') +
+  '<section class="soft2"><div class="wrap">' + heading('精選案例', 'Case Study', '探索 TOLI 地毯在各類商業空間的實際應用') +
     '<div class="grid g3 sp">' + caseCards + '</div>' +
     '<div style="margin-top:34px"><a class="btn" href="#/cases">查看全部 ' +
       DB.cases.filter(function (c) { return c.show; }).length + ' 個案例</a></div>' +
   '</div></section>' +
 
-  '<section><div class="wrap">' + heading('資料庫內容', 'What You Can Find', '') +
+  '<section class="soft"><div class="wrap">' + heading('資料庫內容', 'What You Can Find', '') +
     '<div class="grid g4 sp">' + featBlocks + '</div>' +
   '</div></section>';
 }
@@ -1468,7 +1473,6 @@ function prodBlock(p, lv) {
       '<div class="pcap">圖中色號：' + ph.codes + '</div>';
   } else {
     head = '<div class="top">' +
-      (lv === 1 ? '' : '<span class="code">' + esc(p.series) + '</span>') +
       '<h3>' + esc(p.subseries) + '</h3></div>';
   }
 
@@ -1505,7 +1509,7 @@ function pageProducts(qs) {
       (lv === 3 ? '<div class="grid ' + (items.length === 4 ? 'g2' : 'g3') + ' sp">' + cards + '</div>' : cards) + '</div>';
   });
 
-  return '<section class="tight"><div class="wrap">' +
+  return '<section class="tight soft"><div class="wrap">' +
     backBtn('#/', '首頁') +
     heading('產品系列', 'Item Lineup', '本公司引進之 TOLI 規格商品：' + DB.site.stockNote) +
     '<div class="tabs">' + tabs + '</div>' +
@@ -1543,7 +1547,7 @@ function pageCases(qs) {
   var f2 = '<span class="fl">色號</span>' + chip('全部', 'c', '', code) +
     codes.map(function (x) { return chip(x, 'c', x, code); }).join('');
 
-  return '<section class="tight"><div class="wrap">' +
+  return '<section class="tight soft"><div class="wrap">' +
     (region || code ? backBtn('#/cases', '全部案例') : backBtn('#/', '首頁')) +
     heading('案例照片', 'Case Study', '共 ' + all.length + ' 個案例、' +
       all.reduce(function (a, c) { return a + c.photos.length; }, 0) + ' 張實際完工照片') +
@@ -1626,7 +1630,7 @@ function pageCerts() {
       '</div></div>';
   }).join('');
 
-  return '<section class="tight"><div class="wrap">' +
+  return '<section class="tight soft"><div class="wrap">' +
     backBtn('#/', '首頁') +
     heading('認證資料', 'Certifications', 'TOLI 地毯通過多項國際認證，綠建築標案可直接下載使用') +
     (items ? '<div class="grid g2 sp">' + items + '</div>' : '<div class="empty">尚無認證資料</div>') +
