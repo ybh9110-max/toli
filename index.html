@@ -1251,6 +1251,9 @@ var CONFIG = {
    ========================================================== */
 var DB = null;
 var A = function (f) { return f ? CONFIG.ASSETS + f : ''; };
+// PDF 版本號：檔名不變但內容換新時，把這個數字改掉，手機就不會再開到暫存的舊檔
+var PDF_VER = '20261224';
+var P = function (f) { return f ? A(f) + (f.indexOf('?') < 0 ? '?v=' + PDF_VER : '') : ''; };
 var esc = function (s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -1450,7 +1453,7 @@ var PHOTOS = {
 
 function prodBlock(p, lv) {
   var acts = '';
-  if (p.pdf) acts += '<a class="btn pri" href="' + A(p.pdf) + '" target="_blank" rel="noopener">' +
+  if (p.pdf) acts += '<a class="btn pri" href="' + P(p.pdf) + '" target="_blank" rel="noopener">' +
     ICON.pdf + (lv === 2 ? '電子型錄' : '產品規格 PDF') + '</a>';
   if (p.youtube && p.youtube !== seriesVideo(p.series)) acts += '<a class="btn" href="' + esc(p.youtube) + '" target="_blank" rel="noopener">' +
     ICON.yt + '系列影片</a>';
@@ -1487,6 +1490,9 @@ function levelOf(p) {
   return Number(p.level) || 3;
 }
 
+// GA400 子系列卡片順序（不在清單內的新產品會排在最後）
+var GA400_ORDER = ['GA400', 'GA400A', 'GA400RS', 'GA400S'];
+
 function pageProducts(qs) {
   var want = (qs && qs.s) || 'GA3600';
   var all = DB.products.filter(function (p) { return p.show && p.series === want; });
@@ -1499,6 +1505,10 @@ function pageProducts(qs) {
 
   [1, 2, 3].forEach(function (lv) {
     var items = all.filter(function (p) { return levelOf(p) === lv; });
+    if (want === 'GA400') items = items.map(function (p, i) {
+      var k = GA400_ORDER.indexOf(String(p.subseries || '').replace(/[\s-]/g, '').toUpperCase());
+      return { p: p, k: k < 0 ? 99 : k, i: i };
+    }).sort(function (a, b) { return a.k - b.k || a.i - b.i; }).map(function (x) { return x.p; });
     if (!items.length) return;
     var lab = L[String(lv)] || { zh: '', en: '' };
     var head = '<div class="lv-h"><span class="n">第 ' + lv + ' 階</span>' +
@@ -1615,7 +1625,7 @@ function pageCerts() {
     var exp = parseCertDate(c.validUntil);
     var expired = !!exp && exp < today;
     var acts = '';
-    if (c.file) acts += '<a class="btn pri" href="' + A(c.file) + '" target="_blank" rel="noopener">' + ICON.pdf + '認證文件</a>';
+    if (c.file) acts += '<a class="btn pri" href="' + P(c.file) + '" target="_blank" rel="noopener">' + ICON.pdf + '認證文件</a>';
     return '<div class="cert">' +
       '<div class="lg">' + (c.logo ? '<img src="' + A(c.logo) + '" alt="' + esc(c.title) + '">' : '') + '</div>' +
       '<div style="flex:1">' +
