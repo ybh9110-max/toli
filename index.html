@@ -1253,6 +1253,9 @@ var DB = null;
 var A = function (f) { return f ? CONFIG.ASSETS + f : ''; };
 // PDF 版本號：檔名不變但內容換新時，把這個數字改掉，手機就不會再開到暫存的舊檔
 var PDF_VER = '20261224';
+// 語音版本號：同檔名換新語音時改這個數字
+var AUDIO_VER = '20261225';
+var S = function (f) { return f ? A(f) + (f.indexOf('?') < 0 ? '?v=' + AUDIO_VER : '') : ''; };
 var P = function (f) { return f ? A(f) + (f.indexOf('?') < 0 ? '?v=' + PDF_VER : '') : ''; };
 var esc = function (s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -1460,7 +1463,7 @@ function prodBlock(p, lv) {
   var aud = '';
   if (p.audio) aud = '<div class="aud"><label>' +
     (lv === 1 ? '系列介紹語音' : lv === 2 ? '底材介紹語音' : '設計理念語音') +
-    '</label><audio controls preload="none" src="' + A(p.audio) + '"></audio></div>';
+    '</label><audio controls preload="none" src="' + S(p.audio) + '"></audio></div>';
 
   var mood = moodOf(p), head;
   var ph = PHOTOS[String(p.subseries || '').replace(/[\s-]/g, '').toUpperCase()];
@@ -1636,7 +1639,7 @@ function pageCerts() {
       '<div class="exp" style="color:var(--sub)">適用系列：' + esc(c.series) + '</div>' +
       (acts ? '<div class="acts" style="margin-top:14px">' + acts + '</div>' : '') +
       (c.audio ? '<div class="aud" style="margin-top:12px"><label>認證重點語音</label>' +
-        '<audio controls preload="none" src="' + A(c.audio) + '"></audio></div>' : '') +
+        '<audio controls preload="none" src="' + S(c.audio) + '"></audio></div>' : '') +
       '</div></div>';
   }).join('');
 
