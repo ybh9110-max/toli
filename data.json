@@ -769,7 +769,7 @@
    "file": "c-eco-leaf.pdf",
    "audio": "c-eco-leaf.m4a",
    "logo": "c-eco-leaf-logo.png",
-   "show": 1
+   "show": 0
   },
   {
    "id": 30002,
@@ -787,12 +787,12 @@
    "id": 60001,
    "title": "EPD",
    "category": "環保認證",
-   "desc": "",
-   "validUntil": "2027年4月21日",
+   "desc": "原 ECO LEAF，2024 年 4 月起更名為 SuMPO EPD",
+   "validUntil": "20280409",
    "series": "GA3600",
    "file": "c-epd.pdf",
    "audio": "c-epd.m4a",
-   "logo": "",
+   "logo": "c-epd-logo.png",
    "show": 1
   }
  ],

@@ -220,6 +220,9 @@ audio{width:100%;max-width:420px;height:38px}
 .cert{border-radius:4px;box-shadow:var(--lift);padding:26px;display:flex;gap:22px;background:#fff}
 .cert .lg{width:76px;height:76px;flex-shrink:0;background:var(--bg2);
   display:flex;align-items:center;justify-content:center;padding:9px}
+.cert .lg.wide{background:#fff;padding:0;align-items:flex-start;padding-top:4px;height:auto;min-height:40px}
+.cert .lg.txt{background:var(--mo-bg);color:#3B4038;border-radius:2px}
+.cert .lg.txt span{font-size:20px;font-weight:700;letter-spacing:.06em;line-height:1.2;text-align:center;padding:0 4px}
 .cert .lg img{max-width:100%;max-height:100%;object-fit:contain}
 .cert h3{font-size:18px;font-weight:700;letter-spacing:.03em}
 .cert .cat{display:inline-block;font-size:11px;color:var(--sub);border:1px solid var(--line);
@@ -1252,7 +1255,7 @@ var CONFIG = {
 var DB = null;
 var A = function (f) { return f ? CONFIG.ASSETS + f : ''; };
 // PDF 版本號：檔名不變但內容換新時，把這個數字改掉，手機就不會再開到暫存的舊檔
-var PDF_VER = '20261226';
+var PDF_VER = '20261226b';
 // 語音版本號：同檔名換新語音時改這個數字
 var AUDIO_VER = '20261225';
 var S = function (f) { return f ? A(f) + (f.indexOf('?') < 0 ? '?v=' + AUDIO_VER : '') : ''; };
@@ -1630,7 +1633,9 @@ function pageCerts() {
     var acts = '';
     if (c.file) acts += '<a class="btn pri" href="' + P(c.file) + '" target="_blank" rel="noopener">' + ICON.pdf + '認證文件</a>';
     return '<div class="cert">' +
-      '<div class="lg">' + (c.logo ? '<img src="' + A(c.logo) + '" alt="' + esc(c.title) + '">' : '') + '</div>' +
+      // 沒有標誌圖檔時，用認證名稱的文字方塊代替
+      (c.logo ? '<div class="lg' + (/epd/i.test(c.logo) ? ' wide' : '') + '"><img src="' + A(c.logo) + '" alt="' + esc(c.title) + '"></div>'
+              : '<div class="lg txt" aria-hidden="true"><span>' + esc(c.title) + '</span></div>') +
       '<div style="flex:1">' +
       '<h3>' + esc(c.title) + '<span class="cat">' + esc(c.category) + '</span></h3>' +
       (c.desc ? '<p class="dsc">' + esc(c.desc) + '</p>' : '') +
