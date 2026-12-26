@@ -794,6 +794,18 @@
    "audio": "c-epd.m4a",
    "logo": "c-epd-logo.png",
    "show": 1
+  },
+  {
+   "id": 70001,
+   "title": "日本綠色採購法適合",
+   "category": "環保認證/標示",
+   "desc": "符合日本《綠色採購法》基準的業界統一標示，再生材料占產品總重 25% 以上（非第三方認證）",
+   "validUntil": "",
+   "series": "GA3600",
+   "file": "",
+   "audio": "",
+   "logo": "c-green-logo.png",
+   "show": 1
   }
  ],
  "faqs": [

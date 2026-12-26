@@ -222,6 +222,7 @@ audio{width:100%;max-width:420px;height:38px}
   display:flex;align-items:center;justify-content:center;padding:9px}
 .cert .lg.wide{background:#fff;padding:0;align-items:flex-start;padding-top:4px;height:auto;min-height:40px}
 .cert .lg.txt{background:var(--mo-bg);color:#3B4038;border-radius:2px}
+.cert .lg.txt.long span{font-size:14px;letter-spacing:.04em;line-height:1.4}
 .cert .lg.txt span{font-size:20px;font-weight:700;letter-spacing:.06em;line-height:1.2;text-align:center;padding:0 4px}
 .cert .lg img{max-width:100%;max-height:100%;object-fit:contain}
 .cert h3{font-size:18px;font-weight:700;letter-spacing:.03em}
@@ -1331,7 +1332,7 @@ function buildIndex() {
       href: '#/cases/' + c.id, key: [c.title, c.location, c.region, c.series, c.date, uniq.join(' ')].join(' ') });
   });
   DB.certs.filter(function (c) { return c.show; }).forEach(function (c) {
-    ix.push({ t: '認證', title: c.title, sub: c.category + '　適用 ' + c.series + '　有效至 ' + fmtCertDate(c.validUntil),
+    ix.push({ t: '認證', title: c.title, sub: c.category + '　適用 ' + c.series + (c.validUntil ? '　有效至 ' + fmtCertDate(c.validUntil) : ''),
       href: '#/certs', key: [c.title, c.category, c.desc, c.series].join(' ') });
   });
   DB.faqs.filter(function (f) { return f.show; }).forEach(function (f) {
@@ -1635,12 +1636,12 @@ function pageCerts() {
     return '<div class="cert">' +
       // 沒有標誌圖檔時，用認證名稱的文字方塊代替
       (c.logo ? '<div class="lg' + (/epd/i.test(c.logo) ? ' wide' : '') + '"><img src="' + A(c.logo) + '" alt="' + esc(c.title) + '"></div>'
-              : '<div class="lg txt" aria-hidden="true"><span>' + esc(c.title) + '</span></div>') +
+              : '<div class="lg txt' + (String(c.title).length > 5 ? ' long' : '') + '" aria-hidden="true"><span>' + esc(c.title) + '</span></div>') +
       '<div style="flex:1">' +
       '<h3>' + esc(c.title) + '<span class="cat">' + esc(c.category) + '</span></h3>' +
       (c.desc ? '<p class="dsc">' + esc(c.desc) + '</p>' : '') +
-      '<div class="exp' + (expired ? ' bad' : '') + '">有效期限：' + esc(fmtCertDate(c.validUntil)) +
-        (expired ? '（已過期，請洽採購部確認最新版本）' : '') + '</div>' +
+      (c.validUntil ? '<div class="exp' + (expired ? ' bad' : '') + '">有效期限：' + esc(fmtCertDate(c.validUntil)) +
+        (expired ? '（已過期，請洽採購部確認最新版本）' : '') + '</div>' : '') +
       '<div class="exp" style="color:var(--sub)">適用系列：' + esc(c.series) + '</div>' +
       (acts ? '<div class="acts" style="margin-top:14px">' + acts + '</div>' : '') +
       (c.audio ? '<div class="aud" style="margin-top:12px"><label>認證重點語音</label>' +
